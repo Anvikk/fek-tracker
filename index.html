@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#f7f6f3;--surface:#fff;--surface2:#f0efe9;--border:#e2e0d8;--border2:#d0cec4;--text:#1c1b18;--text2:#6b6860;--text3:#9e9c96;--accent:#2d5be3;--accent-bg:#eef1fc;--accent-text:#1a3baa;--green:#1a7a4a;--green-bg:#e8f5ee;--red:#c0392b;--red-bg:#fdecea;--radius:10px;--radius-sm:6px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
 
 /* ── SAVE BANNER ── */
 #save-banner{
@@ -20,9 +20,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   font-size:13px;font-weight:600;
   transform:translateY(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
-  box-shadow:0 2px 12px rgba(0,0,0,.15);
 }
-#save-banner.show{transform:translateY(0)}
+#save-banner.show{transform:translateY(0);box-shadow:0 2px 12px rgba(0,0,0,.15)}
 #save-banner.saving{background:#1a3baa;color:#fff}
 #save-banner.success{background:#1a7a4a;color:#fff}
 #save-banner.error{background:#c0392b;color:#fff}
@@ -39,7 +38,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .main{flex:1;padding:28px 32px;overflow-y:auto}
 .logo{font-size:15px;font-weight:600;color:var(--text);margin-bottom:32px;padding:0 8px;display:flex;align-items:center;gap:8px}
 .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.nav-item{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;margin-bottom:2px;transition:all .15s;border:none;background:none;width:100%;text-align:left}
+.nav-item{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text2);font-size:15px;font-weight:500;margin-bottom:2px;transition:all .15s;border:none;background:none;width:100%;text-align:left}
 .nav-item:hover{background:var(--surface2);color:var(--text)}
 .nav-item.active{background:var(--accent-bg);color:var(--accent-text)}
 .nav-lock{font-size:11px;color:var(--text3);margin-left:auto}
@@ -53,93 +52,104 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 
 .page{display:none}.page.active{display:block}
 .page-header{margin-bottom:24px}
-.page-title{font-size:22px;font-weight:600}
+.page-title{font-size:26px;font-weight:600}
 .page-sub{font-size:13px;color:var(--text2);margin-top:4px}
-.day-group{margin-bottom:24px}
-.day-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:8px;padding-left:4px}
-.slot-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;box-shadow:var(--shadow)}
-.slot-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;user-select:none;transition:background .12s}
-.slot-header:hover{background:var(--surface2)}
-.slot-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1;min-width:0}
-.slot-time{font-size:14px;font-weight:600;font-family:'DM Mono',monospace;flex-shrink:0}
-.slot-students-preview{display:flex;gap:4px;flex-wrap:wrap}
-.student-pip{font-size:11px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:2px 8px;color:var(--text2)}
-.slot-meta{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:8px}
-.session-count{font-size:11px;background:var(--accent-bg);color:var(--accent-text);border-radius:20px;padding:3px 10px;font-weight:500}
-.chevron{font-size:12px;color:var(--text3);transition:transform .2s}
-.chevron.open{transform:rotate(180deg)}
-.slot-body{display:none;border-top:1px solid var(--border);padding:16px;background:#fafaf8}
-.slot-body.open{display:block}
-.slot-config{margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
-.slot-config-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:10px}
-.slot-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.seat-select{font-size:13px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;width:100%}
-.seat-select:focus{outline:none;border-color:var(--accent)}
-.sessions-list{display:flex;flex-direction:column;gap:10px}
-
-/* ── SESSION CARD ── */
-.session-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
-.session-summary{padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .12s;user-select:none}
-.session-summary:hover{background:var(--surface2)}
-.session-summary-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}
-.session-date-badge{font-size:12px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text2);flex-shrink:0}
-.session-content-pill{font-size:12px;background:var(--accent-bg);color:var(--accent-text);border-radius:20px;padding:2px 10px;font-weight:500;white-space:nowrap}
-.session-att-pill{font-size:12px;background:var(--green-bg);color:var(--green);border-radius:20px;padding:2px 10px;font-weight:500;flex-shrink:0}
-.session-expand-btn{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0}
-.session-expand-btn.open{transform:rotate(180deg)}
-.session-detail{display:none;border-top:1px solid var(--border);padding:14px 16px;background:#fafaf8}
-.session-detail.open{display:block}
-
-.session-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-bottom:12px}
-
-/* ── CONTENT FIELDS — always visible both types ── */
-.content-row{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:200px}
-.content-col{display:flex;flex-direction:column;gap:6px}
-.content-col-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
-.content-type-fields{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.content-field-item{min-width:90px}
-
-.date-field{width:150px;flex-shrink:0}
-.att-section{width:100%}
-.field-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px}
-.field-select,.field-input{width:100%;font-size:13px;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif}
+/* ── SHARED FIELD STYLES (bigger, 16px stops iOS zoom) ── */
+.field-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:8px}
+.field-select,.field-input{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif}
 .field-select:focus,.field-input:focus{outline:none;border-color:var(--accent)}
 input[type=date].field-input{font-family:'DM Mono',monospace}
+.btn{padding:9px 16px;font-size:14px;font-weight:500;border-radius:var(--radius-sm);cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border2);background:var(--surface);color:var(--text2);transition:all .12s}
+.btn:hover{background:var(--surface2);color:var(--text)}
+.btn-ghost{border:none;background:none;color:var(--text3);font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;padding:8px 10px}
+.btn-ghost:hover{color:var(--red)}
 
-/* clicking a field label switches active type */
-.content-col.active-type .content-col-label{color:var(--accent-text);font-weight:700}
-.content-col.active-type .field-select{border-color:var(--accent);background:var(--accent-bg)}
-.content-col.inactive-type{opacity:.45}
-.content-col.inactive-type .field-select{cursor:pointer}
+/* ── TRACKER: shared bits ── */
+#page-tracker .page-header{display:none}
+.view-head{margin-bottom:22px}
+.view-title{font-size:32px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.view-title.mono{font-family:'DM Mono',monospace;font-size:30px}
+.view-sub{font-size:16px;color:var(--text2);margin-top:6px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--accent-text);background:var(--accent-bg);border:none;border-radius:var(--radius-sm);padding:10px 16px;margin-bottom:16px;cursor:pointer}
+.back-btn:hover{opacity:.8}
+.pip{font-size:14px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 11px;color:var(--text2)}
+.pips{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:14px;background:var(--accent-bg);color:var(--accent-text);border-radius:20px;padding:4px 12px;font-weight:600;white-space:nowrap}
+.pill.muted{background:var(--surface2);color:var(--text3)}
+.pill.green{background:var(--green-bg);color:var(--green)}
 
-.attendance-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px}
-.att-cell{border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;display:flex;align-items:center;gap:8px;background:var(--surface2)}
-.att-cell.present{background:var(--green-bg);border-color:#a8dfc0}
-.att-cell.empty{opacity:.4}
-.att-check{width:16px;height:16px;cursor:pointer;flex-shrink:0;accent-color:var(--green)}
-.att-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.screenshots-section{margin-top:8px}
-.screenshots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:16px;margin-top:8px}
+/* ── VIEW 1: week grid ── */
+.day-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.day-tile{position:relative;text-align:left;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:22px;min-height:180px;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);transition:transform .12s,border-color .12s,box-shadow .12s}
+.day-tile:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.day-tile.is-today{border-color:var(--accent);background:var(--accent-bg)}
+.day-tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.day-tile-name{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.today-tag{position:absolute;top:-11px;right:14px;font-size:12px;font-weight:700;background:var(--accent);color:#fff;border-radius:20px;padding:4px 11px;text-transform:uppercase;letter-spacing:.05em}
+.day-tile-date{font-size:16px;color:var(--text2)}
+.day-tile-count{font-size:20px;font-weight:600;margin-top:auto}
+.day-tile-logged{font-size:15px;color:var(--text2);min-height:20px}
+.day-tile.is-done .day-tile-logged{color:var(--green);font-weight:600}
+
+/* ── VIEW 2: day roster ── */
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.class-card{text-align:left;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.class-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.class-card-time{font-family:'DM Mono',monospace;font-size:24px;font-weight:600}
+.class-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;font-size:14px;color:var(--text2)}
+
+/* ── VIEW 3: class ── */
+.seat-edit{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px;margin-bottom:16px}
+.seat-edit summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--text2);padding:12px 0;list-style:none}
+.seat-edit summary::-webkit-details-marker{display:none}
+.seat-edit summary::before{content:'▸ ';color:var(--text3)}
+.seat-edit[open] summary::before{content:'▾ '}
+.seat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:16px}
+.btn-add-session{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:2px dashed var(--accent);border-radius:14px;font-size:18px;font-weight:600;color:var(--accent);background:var(--accent-bg);cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:16px;transition:opacity .15s}
+.btn-add-session:hover{opacity:.8}
+.sess{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow)}
+.sess-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;cursor:pointer;user-select:none}
+.sess-summary:hover{background:var(--surface2)}
+.sess-date{font-family:'DM Mono',monospace;font-size:17px;font-weight:600}
+.sess-chev{margin-left:auto;font-size:13px;color:var(--text3);transition:transform .2s}
+.sess-chev.open{transform:rotate(180deg)}
+.sess-detail{display:none;border-top:1px solid var(--border);padding:20px 18px;background:#fafaf8}
+.sess-detail.open{display:block}
+.block{margin-bottom:26px}
+.block .hint{text-transform:none;letter-spacing:0;font-weight:500;color:var(--text3)}
+.date-input{max-width:240px}
+.seg{display:inline-flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;padding:11px 22px;border:none;border-radius:9px;background:none;color:var(--text2);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.chosen{font-size:16px;color:var(--text2);margin-bottom:12px}
+.chosen b{color:var(--text);font-size:18px}
+.pick-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.pick{font-family:'DM Sans',sans-serif;font-size:17px;font-weight:600;min-height:50px;border:1.5px solid var(--border2);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;transition:all .1s}
+.pick:hover{border-color:var(--accent)}
+.pick.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.att-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.att-cell{border:2px solid var(--border);border-radius:12px;padding:12px 14px;min-height:58px;display:flex;align-items:center;gap:12px;background:var(--surface);cursor:pointer;transition:all .1s}
+.att-cell.present{background:var(--green-bg);border-color:#7fcf9f}
+.att-check{width:24px;height:24px;cursor:pointer;flex-shrink:0;accent-color:var(--green)}
+.att-name{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-note{font-size:15px;color:var(--text3);padding:6px 0}
+.ss-label{display:block;font-size:15px;font-weight:700;color:var(--accent-text);background:var(--accent-bg);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:10px;text-transform:none;letter-spacing:0}
+.paste-zone{border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:18px;font-size:15px;color:var(--text3);text-align:center;cursor:pointer;transition:all .15s}
+.paste-zone:hover,.paste-zone.drag-over{border-color:var(--accent);background:var(--accent-bg);color:var(--accent-text)}
+.paste-kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;font-family:'DM Mono',monospace;font-size:13px;color:var(--text2)}
+.screenshots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px;margin-top:12px}
 .screenshot-thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;border:2px solid var(--border);cursor:pointer;background:var(--surface2)}
 .screenshot-thumb img{width:100%;height:100%;object-fit:contain}
-.screenshot-del{position:absolute;top:4px;right:4px;width:20px;height:20px;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:50%;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.screenshot-del{position:absolute;top:8px;right:8px;width:34px;height:34px;background:rgba(0,0,0,.7);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center}
 .screenshot-thumb:hover .screenshot-del{display:flex}
-.paste-zone{border:1.5px dashed var(--border2);border-radius:var(--radius-sm);padding:12px;font-size:12px;color:var(--text3);text-align:center;cursor:pointer;transition:all .15s}
-.paste-zone:hover,.paste-zone.drag-over{border-color:var(--accent);background:var(--accent-bg);color:var(--accent-text)}
-.paste-kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:1px 5px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text2)}
-.session-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);margin-top:10px}
-.btn{padding:7px 14px;font-size:12px;font-weight:500;border-radius:var(--radius-sm);cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border2);background:var(--surface);color:var(--text2);transition:all .12s}
-.btn:hover{background:var(--surface2);color:var(--text)}
-.btn-ghost{border:none;background:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;padding:4px 8px}
-.btn-ghost:hover{color:var(--red)}
-.btn-add-session{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px;border:1.5px dashed var(--border2);border-radius:var(--radius-sm);font-size:13px;color:var(--text3);background:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:10px;transition:all .15s}
-.btn-add-session:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+@media(hover:none){.screenshot-del{display:flex}}
+.sess-foot{display:flex;justify-content:flex-end;border-top:1px solid var(--border);padding-top:10px}
+.more-btn{width:100%;margin-bottom:12px;padding:12px;font-size:15px}
+.save-back{width:100%;margin-top:8px;padding:18px;font-size:18px;font-weight:700;color:#fff;background:var(--accent);border:none;border-radius:14px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.save-back:hover{opacity:.9}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#1c1b18;color:#fff;font-size:15px;font-weight:500;padding:12px 20px;border-radius:12px;z-index:1500;opacity:0;pointer-events:none;transition:all .25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* show-more sessions */
-.show-more-btn{width:100%;padding:8px;background:none;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:12px;color:var(--text3);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;margin-top:4px}
-.show-more-btn:hover{background:var(--surface2);color:var(--text2);border-color:var(--border2)}
-.session-hidden{display:none}
-.session-hidden.revealed{display:block}
 
 .students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .student-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
@@ -215,18 +225,28 @@ input[type=date].field-input{font-family:'DM Mono',monospace}
   .sidebar{position:fixed;top:0;left:-280px;width:280px;height:100vh;z-index:400;transition:left .25s ease;box-shadow:var(--shadow-md)}
   .sidebar.open{left:0}
   .sidebar-bottom{display:none}
-  .main{padding:68px 12px 90px;width:100%}
-  .slot-seats{grid-template-columns:repeat(2,1fr)}
-  .attendance-row{grid-template-columns:repeat(2,1fr)}
-  .session-top{flex-direction:column;gap:10px}
-  .content-row{min-width:unset;width:100%}
-  .date-field{width:100%}
+  .main{padding:68px 12px 100px;width:100%}
   .metrics-row{grid-template-columns:1fr}
-  .screenshots-grid{grid-template-columns:1fr}
   .students-grid{grid-template-columns:1fr}
-  .page-title{font-size:18px}
-  .slot-header{padding:10px 12px}
-  .data-table th,.data-table td{padding:8px 10px;font-size:12px}
+  .page-title{font-size:22px}
+  .data-table th,.data-table td{padding:8px 10px;font-size:13px}
+  .view-title{font-size:26px}
+  .view-title.mono{font-size:24px}
+  .day-grid{gap:10px}
+  .day-tile{padding:14px 12px;min-height:140px;border-radius:14px}
+  .day-tile-name{font-size:19px}
+  .day-tile-date{font-size:14px}
+  .day-tile-count{font-size:16px}
+  .day-tile-logged{font-size:13px}
+  .today-tag{font-size:10px;padding:3px 8px;right:8px;top:-10px}
+  .class-grid{grid-template-columns:1fr}
+  .seat-grid{grid-template-columns:1fr}
+  .att-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+  .seg button{padding:11px 16px}
+  .sess-detail{padding:16px 12px}
+  .screenshots-grid{grid-template-columns:1fr}
+  #toast{bottom:80px}
 }
 .pw-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:flex-start;justify-content:center;padding-top:72px}
 .pw-overlay.open{display:flex}
@@ -328,6 +348,8 @@ input[type=date].field-input{font-family:'DM Mono',monospace}
   <div class="modal-box" id="modal-box"></div>
 </div>
 
+<div id="toast"></div>
+
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <img id="lightbox-img" src="" alt="">
 </div>
@@ -389,7 +411,8 @@ function clearUnsaved(){
 
 // ── DATA ─────────────────────────────────────────────────────
 const LETTERS=['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z','Done'];
-const PHONICS=Array.from({length:80},(_,i)=>String(i+1));
+const PHONICS_MAX=54;
+const PHONICS=Array.from({length:PHONICS_MAX},(_,i)=>String(i+1));
 const DAYS_ORDER=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 
 const DEFAULT_SCHEDULE=[
@@ -608,8 +631,12 @@ async function saveAll(silent=false){
       }
     }).catch(()=>{});
 
-    if(!silent) showBanner('success','Saved - all devices will sync');
-    else showBanner('success','Auto-saved');
+    if(!silent){
+      showBanner('success','Saved - all devices will sync');
+      // Jump out of the class back to that day's roster (only if the tracker is on screen)
+      const trackerOn=document.getElementById('page-tracker').classList.contains('active');
+      if(ui.view==='class'&&trackerOn) goDay(ui.day);
+    } else showBanner('success','Auto-saved');
   } catch(e){
     console.error('Save error:',e);
     _ignoreNextUpdate=false;
@@ -664,6 +691,8 @@ async function revertAll(){
 }
 
 function showPage(id,btn){
+  const wasTracker=document.getElementById('page-tracker').classList.contains('active');
+  if(id==='tracker'&&wasTracker&&typeof goWeek==='function'&&ui.view!=='week')goWeek();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
@@ -683,172 +712,250 @@ function sortedSchedule(){
   });
 }
 
-// ── TRACKER ──────────────────────────────────────────────────
+// ── TRACKER: week grid → day roster → class ──────────────────
+// View state lives only in memory (never saved), so no class can stay
+// "open" by accident and screenshots can only go to the class on screen.
+const ui={view:'week',day:null,slotId:null,openSess:{},showAllOld:false,editSeats:false};
+const OLD_SHOWN=4;
+
+function localDateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function asArr(v){return Array.isArray(v)?v.filter(Boolean):Object.values(v||{}).filter(Boolean);}
+function getSeats(slotId){const raw=state.slotSeats[slotId]||[];return [0,1,2,3].map(i=>raw[i]||'');}
+function slotById(id){return state.schedule.find(x=>x.id===id);}
+function studentName(id){const st=state.students.find(x=>x.id===id);return st?st.name:'';}
+function slotSessions(slotId){return state.sessions.filter(s=>s.slotId===slotId).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));}
+function todayName(){return DAYS_ORDER[(new Date().getDay()+6)%7];}
+function fmtShort(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function weekDates(){
+  const now=new Date();
+  const dow=(now.getDay()+6)%7;
+  const map={};
+  DAYS_ORDER.forEach((d,i)=>{map[d]=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+i);});
+  return map;
+}
+function scrollTopNow(){try{window.scrollTo(0,0);const m=document.querySelector('.main');if(m)m.scrollTop=0;}catch(e){}}
+
+let _toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ── navigation ──
+function goWeek(){ui.view='week';ui.day=null;ui.slotId=null;renderTracker();scrollTopNow();}
+function goDay(day){ui.view='day';ui.day=day;ui.slotId=null;renderTracker();scrollTopNow();}
+function goClass(slotId){
+  const sl=slotById(slotId);if(!sl)return;
+  ui.view='class';ui.day=sl.day;ui.slotId=slotId;
+  ui.openSess={};ui.showAllOld=false;ui.editSeats=false;
+  renderTracker();scrollTopNow();
+}
+
 function renderTracker(){
   const root=document.getElementById('tracker-root');
   if(!root)return;
-  const sorted=sortedSchedule();
-  const days=[...new Set(sorted.map(s=>s.day))];
-  root.innerHTML=days.map(day=>{
-    const slots=sorted.filter(s=>s.day===day);
-    return `<div class="day-group"><div class="day-label">${day}</div>${slots.map(slot=>renderSlotCard(slot)).join('')}</div>`;
-  }).join('');
+  if(ui.view==='class'&&!slotById(ui.slotId))ui.view=ui.day?'day':'week';
+  if(ui.view==='day'&&!state.schedule.some(s=>s.day===ui.day))ui.view='week';
+  root.innerHTML=ui.view==='week'?renderWeekView():ui.view==='day'?renderDayView():renderClassView();
   attachPasteListeners();
 }
 
-function renderSlotCard(slot){
-  const seats=state.slotSeats[slot.id]||['','','',''];
-  const assigned=seats.filter(x=>x).map(id=>state.students.find(s=>s.id===id)).filter(Boolean);
-  const sessions=state.sessions.filter(s=>s.slotId===slot.id);
-  const isOpen=state.openSlots[slot.id];
-  const pips=assigned.map(s=>`<span class="student-pip">${s.name}</span>`).join('');
-  const sortedSessions=[...sessions].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const seatOpts=`<option value="">— empty —</option>`+state.students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
-
-  // Build sessions HTML — first one visible, rest hidden
-  let sessHtml='';
-  sortedSessions.forEach((s,i)=>{
-    const hidden=i>0;
-    sessHtml+=`<div class="${hidden?'session-hidden':''}" id="sesswrap-${s.id}">${renderSessionCard(s,slot)}</div>`;
-  });
-
-  // Show-more button
-  const hiddenCount=sortedSessions.length-1;
-  const showMoreHtml=hiddenCount>0
-    ? `<button class="show-more-btn" id="showmore-${slot.id}" onclick="toggleShowMore('${slot.id}',${hiddenCount})" data-open="0">
-        ▾ Show ${hiddenCount} older session${hiddenCount>1?'s':''}
-       </button>`
-    : '';
-
-  return `<div class="slot-card" id="slotcard-${slot.id}">
-    <div class="slot-header" onclick="toggleSlot('${slot.id}')">
-      <div class="slot-info">
-        <div class="slot-time">${slot.time}</div>
-        <div class="slot-students-preview">${pips||'<span style="font-size:11px;color:var(--text3)">No students assigned</span>'}</div>
-      </div>
-      <div class="slot-meta">
-        <span class="session-count">${sessions.length} session${sessions.length!==1?'s':''}</span>
-        <span class="chevron ${isOpen?'open':''}">▼</span>
-      </div>
-    </div>
-    <div class="slot-body ${isOpen?'open':''}" id="slotbody-${slot.id}">
-      <div class="slot-config">
-        <div class="slot-config-title">Students in this slot</div>
-        <div class="slot-seats">${[0,1,2,3].map(i=>`
-          <select class="seat-select" onchange="updateSeat('${slot.id}',${i},this.value)">
-            ${seatOpts.replace(`value="${seats[i]||''}"`,`value="${seats[i]||''}" selected`)}
-          </select>`).join('')}
-        </div>
-      </div>
-      <button class="btn-add-session" onclick="addSession('${slot.id}')">+ Add session</button>
-      <div class="sessions-list" id="sesslist-${slot.id}">
-        ${sessHtml}
-        ${showMoreHtml}
-      </div>
-    </div>
-  </div>`;
+// ── VIEW 1: pick a day ──
+function renderWeekView(){
+  const days=DAYS_ORDER.filter(d=>state.schedule.some(s=>s.day===d));
+  const wd=weekDates();
+  const today=todayName();
+  const todayStr=localDateStr(new Date());
+  const tiles=days.map(d=>{
+    const slots=state.schedule.filter(s=>s.day===d);
+    const ds=localDateStr(wd[d]);
+    const logged=slots.filter(sl=>state.sessions.some(x=>x.slotId===sl.id&&x.date===ds)).length;
+    const done=logged===slots.length&&slots.length>0;
+    const future=ds>todayStr;
+    const line=future?'':(done?'✓ All logged':logged+' / '+slots.length+' logged');
+    return `<button class="day-tile${d===today?' is-today':''}${done?' is-done':''}" onclick="goDay('${d}')">
+      <div class="day-tile-top"><span class="day-tile-name">${d}</span>${d===today?'<span class="today-tag">Today</span>':''}</div>
+      <div class="day-tile-date">${fmtShort(wd[d])}</div>
+      <div class="day-tile-count">${slots.length} class${slots.length!==1?'es':''}</div>
+      <div class="day-tile-logged">${line}</div>
+    </button>`;
+  }).join('');
+  return `<div class="view-head"><div class="view-title">Pick a day</div><div class="view-sub">Tap a day to see its classes</div></div>
+    <div class="day-grid">${tiles}</div>`;
 }
 
-function toggleShowMore(slotId, hiddenCount){
-  const btn=document.getElementById('showmore-'+slotId);
-  const isOpen=btn.dataset.open==='1';
-  // Find all hidden wrappers inside this slot list
-  const list=document.getElementById('sesslist-'+slotId);
-  list.querySelectorAll('.session-hidden').forEach(el=>{
-    el.classList.toggle('revealed',!isOpen);
-  });
-  btn.dataset.open=isOpen?'0':'1';
-  btn.textContent=isOpen
-    ? `▾ Show ${hiddenCount} older session${hiddenCount>1?'s':''}`
-    : `▴ Hide older sessions`;
+// ── VIEW 2: classes of one day ──
+function renderDayView(){
+  const day=ui.day;
+  const slots=sortedSchedule().filter(s=>s.day===day);
+  const dateObj=weekDates()[day];
+  const ds=localDateStr(dateObj);
+  const cards=slots.map(slot=>{
+    const names=getSeats(slot.id).filter(Boolean).map(studentName).filter(Boolean);
+    const sessions=slotSessions(slot.id);
+    const last=sessions[0];
+    const loggedNow=sessions.some(x=>x.date===ds);
+    const lastLabel=last?(buildSessionSummary(last).contentLabel||'No content'):'No sessions yet';
+    return `<button class="class-card" onclick="goClass('${slot.id}')">
+      <div class="class-card-time">${slot.time}</div>
+      <div class="pips">${names.length?names.map(n=>`<span class="pip">${n}</span>`).join(''):'<span class="pip">No students assigned</span>'}</div>
+      <div class="class-card-foot">
+        <span class="pill ${loggedNow?'green':'muted'}">${loggedNow?'✓ Logged':'Not logged'}</span>
+        <span>Last: ${lastLabel}</span>
+      </div>
+    </button>`;
+  }).join('');
+  return `<div class="view-head">
+      <button class="back-btn" onclick="goWeek()">← All days</button>
+      <div class="view-title">${day}</div>
+      <div class="view-sub">${fmtShort(dateObj)} · ${slots.length} class${slots.length!==1?'es':''}</div>
+    </div>
+    <div class="class-grid">${cards}</div>`;
 }
 
-// ── SESSION SUMMARY (collapsed header) ───────────────────────
+// ── VIEW 3: one class ──
+function renderClassView(){
+  const slot=slotById(ui.slotId);
+  const seats=getSeats(slot.id);
+  const names=seats.filter(Boolean).map(studentName).filter(Boolean);
+  const sessions=slotSessions(slot.id);
+  const opts=sel=>`<option value="">— empty —</option>`+state.students.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${s.name}</option>`).join('');
+  let list='';
+  sessions.forEach((s,i)=>{
+    if(i>OLD_SHOWN&&!ui.showAllOld)return;
+    const isOpen=ui.openSess[s.id]!==undefined?ui.openSess[s.id]:i===0;
+    list+=renderSessionCard(s,slot,isOpen);
+  });
+  const hiddenCount=Math.max(0,sessions.length-(OLD_SHOWN+1));
+  const more=hiddenCount>0?`<button class="btn more-btn" onclick="toggleOld()">${ui.showAllOld?'Show fewer':'Show '+hiddenCount+' older session'+(hiddenCount>1?'s':'')}</button>`:'';
+  const empty=sessions.length?'':`<div class="empty-note" style="margin-bottom:16px">No sessions yet. Tap “Add session” to log the first one.</div>`;
+  return `<div class="view-head">
+      <button class="back-btn" onclick="goDay('${slot.day}')">← ${slot.day}</button>
+      <div class="view-title mono">${slot.time}</div>
+      <div class="view-sub">${slot.day}</div>
+      <div class="pips" style="margin-top:10px">${names.map(n=>`<span class="pip">${n}</span>`).join('')||'<span class="pip">No students assigned</span>'}</div>
+    </div>
+    <details class="seat-edit" ${ui.editSeats?'open':''} ontoggle="ui.editSeats=this.open">
+      <summary>Edit students in this class</summary>
+      <div class="seat-grid">${[0,1,2,3].map(i=>`<select class="field-select" onchange="updateSeat('${slot.id}',${i},this.value)">${opts(seats[i])}</select>`).join('')}</div>
+    </details>
+    <button class="btn-add-session" onclick="addSession('${slot.id}')">＋ Add session</button>
+    ${empty}${list}${more}
+    <button class="save-back" onclick="saveAll()">💾 Save &amp; back to ${slot.day}</button>`;
+}
+
+function toggleOld(){ui.showAllOld=!ui.showAllOld;renderTracker();}
+
 function buildSessionSummary(s){
   const type=s.sessionType||'letters';
   let contentLabel='';
-  if(type==='phonics'&&s.phonicPacks&&s.phonicPacks.length){
-    contentLabel='Pack '+s.phonicPacks.join(', ');
-  } else if(s.letters&&s.letters.length){
-    contentLabel='Letter '+s.letters.join(', ');
-  }
-  const dateLabel=s.date||'No date';
-  return {dateLabel,contentLabel};
+  if(type==='phonics'){const p=asArr(s.phonicPacks);if(p.length)contentLabel='Pack '+p.join(', ');}
+  else{const l=asArr(s.letters);if(l.length)contentLabel='Letter '+l.join(', ');}
+  return {dateLabel:s.date||'No date',contentLabel};
 }
 
-// ── CONTENT FIELDS — both types always visible, click to activate ──
+function renderSessionCard(s,slot,isOpen){
+  const {dateLabel,contentLabel}=buildSessionSummary(s);
+  const n=asArr(s.attendance).length;
+  return `<div class="sess" id="sess-${s.id}">
+    <div class="sess-summary" onclick="toggleSessionDetail('${s.id}')">
+      <span class="sess-date" id="spill-date-${s.id}">${dateLabel}</span>
+      <span class="pill${contentLabel?'':' muted'}" id="spill-content-${s.id}">${contentLabel||'No content'}</span>
+      <span class="pill green" id="spill-att-${s.id}">${n} present</span>
+      <span class="sess-chev ${isOpen?'open':''}">▼</span>
+    </div>
+    <div class="sess-detail ${isOpen?'open':''}" id="sessdetail-${s.id}">${renderSessionBody(s,slot)}</div>
+  </div>`;
+}
+
+function ssLabel(s,slot){return `📸 Screenshots for ${slot.day} ${slot.time} · ${s.date||'no date'}`;}
+
+function renderSessionBody(s,slot){
+  return `
+    <div class="block">
+      <div class="field-label">Date</div>
+      <input type="date" class="field-input date-input" value="${s.date||''}" onchange="onDateChange('${s.id}',this.value)">
+    </div>
+    <div class="block">
+      <div class="field-label">Lesson content</div>
+      <div id="contentfields-${s.id}">${renderContentFields(s)}</div>
+    </div>
+    <div class="block">
+      <div class="field-label">Attendance <span class="hint">· tap a name</span></div>
+      ${renderAttendance(s,slot)}
+    </div>
+    <div class="block">
+      <span class="ss-label" id="sslabel-${s.id}">${ssLabel(s,slot)}</span>
+      <div class="paste-zone" id="pastezone-${s.id}"
+        onclick="document.getElementById('fileinput-${s.id}').click()"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="handleDrop(event,'${s.id}')">
+        Tap to upload &nbsp;·&nbsp; Drag &amp; drop &nbsp;·&nbsp; <span class="paste-kbd">Ctrl+V</span> to paste
+      </div>
+      <input type="file" id="fileinput-${s.id}" accept="image/*" multiple style="display:none" onchange="handleFiles('${s.id}',this)">
+      <div class="screenshots-grid" id="thumbs-${s.id}">${thumbsHtml(s)}</div>
+    </div>
+    <div class="sess-foot"><button class="btn-ghost" onclick="deleteSession('${s.id}')">Delete this session</button></div>`;
+}
+
+function renderAttendance(s,slot){
+  const ids=getSeats(slot.id).filter(Boolean);
+  const att=asArr(s.attendance);
+  const cells=ids.map(stId=>{
+    const st=state.students.find(x=>x.id===stId);
+    if(!st)return'';
+    const present=att.includes(stId);
+    return `<div class="att-cell ${present?'present':''}" id="attcell-${s.id}-${stId}" onclick="toggleAttendanceCell('${s.id}','${stId}')">
+      <input type="checkbox" class="att-check" ${present?'checked':''} onclick="event.stopPropagation()" onchange="toggleAttendance('${s.id}','${stId}',this.checked)">
+      <span class="att-name">${st.name}</span>
+    </div>`;
+  }).join('');
+  if(!cells)return `<div class="empty-note">No students assigned to this class. Use “Edit students in this class” above.</div>`;
+  return `<div class="att-grid" id="attrow-${s.id}">${cells}</div>`;
+}
+
 function renderContentFields(s){
   const type=s.sessionType||'letters';
-  const letters=s.letters||[];
-  const packs=s.phonicPacks||[];
-
-  // Letters side — show slots for filled + 1 empty, max 2 (A-Z + Done)
-  const lCount=Math.min(2,Math.max(1,letters.filter(x=>x).length+1));
-  const letterFields=Array.from({length:lCount},(_,i)=>`
-    <div class="content-field-item">
-      <div class="field-label">Letter${lCount>1?' '+(i+1):''}</div>
-      <select class="field-select" onchange="onLetterChange('${s.id}',${i},this.value)">
-        <option value="">—</option>${LETTERS.map(l=>`<option value="${l}"${(letters[i]||'')===l?' selected':''}>${l}</option>`).join('')}
-      </select>
-    </div>`).join('');
-
-  // Phonics side — show slots for filled + 1 empty, max 3
-  const pCount=Math.min(3,Math.max(1,packs.filter(x=>x).length+1));
-  const phonicsFields=Array.from({length:pCount},(_,i)=>`
-    <div class="content-field-item">
-      <div class="field-label">Pack${pCount>1?' '+(i+1):''}</div>
-      <select class="field-select" onchange="onPhonicsChange('${s.id}',${i},this.value)">
-        <option value="">—</option>${PHONICS.map(n=>`<option value="${n}"${(packs[i]||'')===n?' selected':''}>${n}</option>`).join('')}
-      </select>
-    </div>`).join('');
-
-  return `
-    <div class="content-row">
-      <div class="content-col ${type==='letters'?'active-type':'inactive-type'}" id="col-letters-${s.id}" onclick="activateType('${s.id}','letters')">
-        <div class="content-col-label">📖 Letters</div>
-        <div class="content-type-fields">${letterFields}</div>
-      </div>
-      <div style="width:1px;background:var(--border);align-self:stretch;flex-shrink:0;margin:0 4px"></div>
-      <div class="content-col ${type==='phonics'?'active-type':'inactive-type'}" id="col-phonics-${s.id}" onclick="activateType('${s.id}','phonics')">
-        <div class="content-col-label">🔤 Phonics Packs</div>
-        <div class="content-type-fields">${phonicsFields}</div>
-      </div>
-    </div>`;
+  const isL=type==='letters';
+  const chosen=asArr(isL?s.letters:s.phonicPacks);
+  const max=isL?2:3;
+  const items=isL?LETTERS:PHONICS;
+  const kind=isL?'letters':'phonics';
+  const chosenTxt=chosen.length
+    ?`Selected: <b>${chosen.join(', ')}</b>`
+    :`Nothing selected · pick up to ${max}`;
+  return `<div class="seg">
+      <button class="${isL?'on':''}" onclick="activateType('${s.id}','letters')">Letters</button>
+      <button class="${!isL?'on':''}" onclick="activateType('${s.id}','phonics')">Phonics pack</button>
+    </div>
+    <div class="chosen">${chosenTxt}</div>
+    <div class="pick-grid">${items.map(v=>`<button class="pick${chosen.includes(v)?' sel':''}" onclick="togglePick('${s.id}','${kind}','${v}')">${v}</button>`).join('')}</div>`;
 }
 
-function activateType(sid, type){
+function activateType(sid,type){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
+  if(!s)return;
   s.sessionType=type;
-  markUnsaved();
-  // Update column active/inactive styling
-  const lCol=document.getElementById('col-letters-'+sid);
-  const pCol=document.getElementById('col-phonics-'+sid);
-  if(lCol){lCol.className='content-col '+(type==='letters'?'active-type':'inactive-type');}
-  if(pCol){pCol.className='content-col '+(type==='phonics'?'active-type':'inactive-type');}
-}
-
-function onLetterChange(sid,idx,value){
-  const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
-  s.sessionType='letters'; // auto-activate letters side
-  activateType(sid,'letters');
-  if(!s.letters) s.letters=[];
-  s.letters[idx]=value;
-  while(s.letters.length>0&&!s.letters[s.letters.length-1]) s.letters.pop();
   markUnsaved();
   refreshContentFields(sid);
   refreshSessionSummary(sid);
 }
 
-function onPhonicsChange(sid,idx,value){
+function togglePick(sid,kind,val){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
-  s.sessionType='phonics'; // auto-activate phonics side
-  activateType(sid,'phonics');
-  if(!s.phonicPacks) s.phonicPacks=[];
-  s.phonicPacks[idx]=value;
-  while(s.phonicPacks.length>0&&!s.phonicPacks[s.phonicPacks.length-1]) s.phonicPacks.pop();
+  if(!s)return;
+  const key=kind==='letters'?'letters':'phonicPacks';
+  const max=kind==='letters'?2:3;
+  let arr=asArr(s[key]);
+  if(arr.includes(val))arr=arr.filter(x=>x!==val);
+  else{arr.push(val);if(arr.length>max)arr=arr.slice(arr.length-max);}
+  arr.sort((a,b)=>kind==='letters'?LETTERS.indexOf(a)-LETTERS.indexOf(b):parseInt(a)-parseInt(b));
+  s[key]=arr;
+  s.sessionType=kind;
   markUnsaved();
   refreshContentFields(sid);
   refreshSessionSummary(sid);
@@ -857,212 +964,123 @@ function onPhonicsChange(sid,idx,value){
 function refreshContentFields(sid){
   const s=state.sessions.find(x=>x.id===sid);
   const el=document.getElementById('contentfields-'+sid);
-  if(s&&el) el.innerHTML=renderContentFields(s);
+  if(s&&el)el.innerHTML=renderContentFields(s);
 }
 
 function refreshSessionSummary(sid){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
+  if(!s)return;
   const {dateLabel,contentLabel}=buildSessionSummary(s);
   const cpill=document.getElementById('spill-content-'+sid);
   const dlabel=document.getElementById('spill-date-'+sid);
-  if(cpill) cpill.textContent=contentLabel||'No content';
-  if(dlabel) dlabel.textContent=dateLabel;
+  const apill=document.getElementById('spill-att-'+sid);
+  const sl=document.getElementById('sslabel-'+sid);
+  if(cpill){cpill.textContent=contentLabel||'No content';cpill.classList.toggle('muted',!contentLabel);}
+  if(dlabel)dlabel.textContent=dateLabel;
+  if(apill)apill.textContent=asArr(s.attendance).length+' present';
+  const slot=slotById(s.slotId);
+  if(sl&&slot)sl.textContent=ssLabel(s,slot);
 }
 
-// ── PRESET LOGIC ─────────────────────────────────────────────
-// Given a slot, find the most recent session and compute next preset
-function getPresetForSlot(slotId){
-  const sessions=state.sessions
-    .filter(s=>s.slotId===slotId)
-    .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(!sessions.length) return null;
-  const last=sessions[0];
-  const preset={
-    sessionType: last.sessionType||'letters',
-    letters: [],
-    phonicPacks: [],
-    attendance: [...(last.attendance||[])] // copy same students
-  };
+function onDateChange(sid,val){updateSession(sid,'date',val);refreshSessionSummary(sid);}
 
-  if(last.sessionType==='phonics'&&last.phonicPacks&&last.phonicPacks.length){
-    // Increment each pack number by the count of packs used last time
-    const step=last.phonicPacks.length;
-    preset.phonicPacks=last.phonicPacks.map(p=>{
+// ── PRESET LOGIC (next session starts from the last one) ──
+function getPresetForSlot(slotId){
+  const sessions=slotSessions(slotId);
+  if(!sessions.length)return null;
+  const last=sessions[0];
+  const preset={sessionType:last.sessionType||'letters',letters:[],phonicPacks:[],attendance:asArr(last.attendance)};
+  const lastPacks=asArr(last.phonicPacks);
+  const lastLetters=asArr(last.letters);
+  if(last.sessionType==='phonics'&&lastPacks.length){
+    const step=lastPacks.length;
+    preset.phonicPacks=lastPacks.map(p=>{
       const n=parseInt(p);
-      if(isNaN(n)) return p;
+      if(isNaN(n))return p;
       const next=n+step;
-      return next>80?'':String(next);
+      return next>PHONICS_MAX?'':String(next);
     }).filter(x=>x);
-  } else if(last.letters&&last.letters.length){
-    // Next letter(s) in alphabet
-    preset.letters=last.letters.map(l=>{
-      if(l==='Done') return 'Done';
+  }else if(lastLetters.length){
+    preset.letters=lastLetters.map(l=>{
+      if(l==='Done')return 'Done';
       const idx=LETTERS.indexOf(l);
-      if(idx===-1) return '';
-      return LETTERS[Math.min(idx+1, LETTERS.length-1)]||'';
+      if(idx===-1)return '';
+      return LETTERS[Math.min(idx+1,LETTERS.length-1)]||'';
     }).filter(x=>x);
   }
-
   return preset;
 }
 
-// ── RENDER SESSION CARD ───────────────────────────────────────
-function renderSessionCard(s,slot){
-  const seats=state.slotSeats[slot.id]||['','','',''];
-  const thumbs=(s.screenshots||[]).map((src,i)=>`
-    <div class="screenshot-thumb" onclick="openLightbox('${src}')">
-      <img src="${src}" alt="ss">
-      <button class="screenshot-del" onclick="event.stopPropagation();deleteScreenshot('${s.id}',${i})">×</button>
-    </div>`).join('');
-
-  const attCells=seats.map(stId=>{
-    if(!stId) return`<div class="att-cell empty"><span class="att-name">Empty</span></div>`;
-    const st=state.students.find(x=>x.id===stId);
-    if(!st) return`<div class="att-cell empty"><span class="att-name">—</span></div>`;
-    const present=(s.attendance||[]).includes(stId);
-    return`<div class="att-cell ${present?'present':''}" id="attcell-${s.id}-${stId}" onclick="toggleAttendanceCell('${s.id}','${stId}')" style="cursor:pointer">
-      <input type="checkbox" class="att-check" ${present?'checked':''} onclick="event.stopPropagation()" onchange="toggleAttendance('${s.id}','${stId}',this.checked)">
-      <span class="att-name">${st.name}</span>
-    </div>`;
-  }).join('');
-
-  const {dateLabel,contentLabel}=buildSessionSummary(s);
-  const isOpen=s._open||false;
-
-  return`<div class="session-card" id="sess-${s.id}">
-    <!-- Collapsed summary row -->
-    <div class="session-summary" onclick="toggleSessionDetail('${s.id}')">
-      <div class="session-summary-left">
-        <span class="session-date-badge" id="spill-date-${s.id}">${dateLabel}</span>
-        ${contentLabel?`<span class="session-content-pill" id="spill-content-${s.id}">${contentLabel}</span>`:`<span class="session-content-pill" id="spill-content-${s.id}" style="background:var(--surface2);color:var(--text3)">No content</span>`}
-      </div>
-      <span class="session-expand-btn ${isOpen?'open':''}">▼</span>
-    </div>
-    <!-- Expanded detail -->
-    <div class="session-detail ${isOpen?'open':''}" id="sessdetail-${s.id}">
-      <div class="session-top">
-        <div class="content-row" id="contentfields-${s.id}">${renderContentFields(s)}</div>
-        <div class="date-field">
-          <div class="field-label">Date</div>
-          <input type="date" class="field-input" value="${s.date||''}" onchange="updateSession('${s.id}','date',this.value);refreshSessionSummary('${s.id}');markUnsaved()">
-        </div>
-        <div class="att-section">
-          <div class="field-label">Attendance</div>
-          <div class="attendance-row" id="attrow-${s.id}">${attCells}</div>
-        </div>
-      </div>
-      <div class="screenshots-section">
-        <div class="field-label" style="margin-bottom:8px">Screenshots</div>
-        <div class="paste-zone" id="pastezone-${s.id}"
-          onclick="document.getElementById('fileinput-${s.id}').click()"
-          ondragover="event.preventDefault();this.classList.add('drag-over')"
-          ondragleave="this.classList.remove('drag-over')"
-          ondrop="handleDrop(event,'${s.id}')">
-          Click to upload &nbsp;·&nbsp; Drag & drop &nbsp;·&nbsp; <span class="paste-kbd">Ctrl+V</span> to paste
-        </div>
-        <input type="file" id="fileinput-${s.id}" accept="image/*" multiple style="display:none" onchange="handleFiles('${s.id}',this)">
-        <div class="screenshots-grid" id="thumbs-${s.id}">${thumbs}</div>
-      </div>
-      <div class="session-footer">
-        <span style="font-size:12px;color:var(--text3)">${s.date||'No date set'}</span>
-        <button class="btn-ghost" onclick="deleteSession('${s.id}')">Delete session</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function toggleSessionDetail(sid){
-  const detail=document.getElementById('sessdetail-'+sid);
-  const btn=document.querySelector(`#sess-${sid} .session-expand-btn`);
-  if(!detail) return;
-  const isOpen=detail.classList.toggle('open');
-  const s=state.sessions.find(x=>x.id===sid);
-  if(s) s._open=isOpen;
-  if(btn) btn.classList.toggle('open',isOpen);
-}
-
-function toggleSlot(slotId){
-  state.openSlots[slotId]=!state.openSlots[slotId];
-  const body=document.getElementById('slotbody-'+slotId);
-  const card=document.getElementById('slotcard-'+slotId);
-  const chev=card&&card.querySelector('.chevron');
-  if(body) body.classList.toggle('open',state.openSlots[slotId]);
-  if(chev) chev.classList.toggle('open',state.openSlots[slotId]);
-}
-
 function updateSeat(slotId,idx,studentId){
-  if(!state.slotSeats[slotId]) state.slotSeats[slotId]=['','','',''];
-  state.slotSeats[slotId][idx]=studentId;
+  const seats=getSeats(slotId);
+  seats[idx]=studentId;
+  state.slotSeats[slotId]=seats;
   markUnsaved();
-  const card=document.getElementById('slotcard-'+slotId);
-  if(card){
-    const preview=card.querySelector('.slot-students-preview');
-    const assigned=state.slotSeats[slotId].filter(x=>x).map(id=>state.students.find(s=>s.id===id)).filter(Boolean);
-    preview.innerHTML=assigned.map(s=>`<span class="student-pip">${s.name}</span>`).join('')||'<span style="font-size:11px;color:var(--text3)">No students assigned</span>';
-  }
+  renderTracker();
 }
 
 function addSession(slotId){
   const preset=getPresetForSlot(slotId);
+  const date=localDateStr(new Date());
   const s={
-    id:'sess_'+Date.now(),
-    slotId,
-    sessionType: preset?preset.sessionType:'letters',
-    letters: preset?[...preset.letters]:[],
-    phonicPacks: preset?[...preset.phonicPacks]:[],
-    attendance: preset?[...preset.attendance]:[],
-    screenshots:[],
-    date:new Date().toISOString().split('T')[0],
-    createdAt:Date.now(),
-    _open:true  // open by default when just added
+    id:'sess_'+Date.now(),slotId,
+    sessionType:preset?preset.sessionType:'letters',
+    letters:preset?[...preset.letters]:[],
+    phonicPacks:preset?[...preset.phonicPacks]:[],
+    attendance:[],screenshots:[],date,createdAt:Date.now()
   };
   state.sessions.push(s);
-  markUnsaved();
-  const list=document.getElementById('sesslist-'+slotId);
-  const slot=state.schedule.find(x=>x.id===slotId);
-  if(list&&slot){
-    // Insert at top, before any show-more button
-    const wrapper=document.createElement('div');
-    wrapper.id='sesswrap-'+s.id;
-    wrapper.innerHTML=renderSessionCard(s,slot);
-    const showMoreBtn=list.querySelector('.show-more-btn');
-    if(showMoreBtn) list.insertBefore(wrapper,list.firstChild);
-    else list.insertBefore(wrapper,list.firstChild);
-    attachPasteListeners();
-    // Update session count badge
-    const countBadge=document.querySelector(`#slotcard-${slotId} .session-count`);
-    if(countBadge){
-      const n=state.sessions.filter(x=>x.slotId===slotId).length;
-      countBadge.textContent=n+' session'+(n!==1?'s':'');
-    }
+  // Students ticked last time start ticked — and their lesson is deducted
+  // right now, so balances always match attendance.
+  if(preset){
+    const seated=getSeats(slotId);
+    preset.attendance.forEach(stId=>{
+      if(seated.includes(stId)&&state.students.some(x=>x.id===stId)){
+        s.attendance.push(stId);
+        deductLesson(stId,date);
+      }
+    });
   }
+  ui.openSess[s.id]=true;
+  markUnsaved();
+  renderTracker();
+  const el=document.getElementById('sess-'+s.id);
+  if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleSessionDetail(sid){
+  const detail=document.getElementById('sessdetail-'+sid);
+  const chev=document.querySelector(`#sess-${sid} .sess-chev`);
+  if(!detail)return;
+  const open=detail.classList.toggle('open');
+  ui.openSess[sid]=open;
+  if(chev)chev.classList.toggle('open',open);
 }
 
 function updateSession(sid,field,val){
   const s=state.sessions.find(x=>x.id===sid);
-  if(s) s[field]=val;
+  if(s)s[field]=val;
   markUnsaved();
 }
 
 function toggleAttendanceCell(sid,studentId){
   const cell=document.getElementById(`attcell-${sid}-${studentId}`);
-  if(!cell) return;
+  if(!cell)return;
   const cb=cell.querySelector('.att-check');
-  if(!cb) return;
+  if(!cb)return;
   cb.checked=!cb.checked;
   toggleAttendance(sid,studentId,cb.checked);
 }
 
 function toggleAttendance(sid,studentId,checked){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
-  s.attendance=s.attendance||[];
+  if(!s)return;
+  s.attendance=asArr(s.attendance);
   const was=s.attendance.includes(studentId);
   if(checked&&!was){s.attendance.push(studentId);deductLesson(studentId,s.date);}
   if(!checked&&was){s.attendance=s.attendance.filter(x=>x!==studentId);addLessonBack(studentId);}
   const cell=document.getElementById(`attcell-${sid}-${studentId}`);
-  if(cell) cell.classList.toggle('present',checked);
+  if(cell)cell.classList.toggle('present',checked);
   markUnsaved();
   refreshSessionSummary(sid);
   const balEl=document.getElementById('bal-'+studentId);
@@ -1071,26 +1089,45 @@ function toggleAttendance(sid,studentId,checked){
 
 function deductLesson(studentId,date){
   const st=state.students.find(x=>x.id===studentId);
-  if(!st) return;
+  if(!st)return;
   st.balance=(st.balance||0)-1;
-  (st.history=st.history||[]).unshift({type:'class',desc:'Class attended',change:-1,date:date||new Date().toISOString().split('T')[0]});
+  (st.history=st.history||[]).unshift({type:'class',desc:'Class attended',change:-1,date:date||localDateStr(new Date())});
 }
 function addLessonBack(studentId){
   const st=state.students.find(x=>x.id===studentId);
-  if(!st) return;
+  if(!st)return;
   st.balance=(st.balance||0)+1;
-  (st.history=st.history||[]).unshift({type:'undo',desc:'Attendance removed',change:+1,date:new Date().toISOString().split('T')[0]});
+  (st.history=st.history||[]).unshift({type:'undo',desc:'Attendance removed',change:+1,date:localDateStr(new Date())});
 }
 
 function deleteSession(sid){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
-  (s.attendance||[]).forEach(stId=>addLessonBack(stId));
+  if(!s)return;
+  if(!confirm('Delete this session? Attendance will be given back to lesson balances.'))return;
+  asArr(s.attendance).forEach(stId=>addLessonBack(stId));
   state.sessions=state.sessions.filter(x=>x.id!==sid);
+  delete ui.openSess[sid];
   markUnsaved();
-  const wrapper=document.getElementById('sesswrap-'+sid);
-  if(wrapper) wrapper.remove();
-  else{const el=document.getElementById('sess-'+sid);if(el)el.remove();}
+  renderTracker();
+}
+
+// ── SCREENSHOTS ──
+function thumbsHtml(s){
+  return asArr(s.screenshots).map((src,i)=>`
+    <div class="screenshot-thumb" onclick="openLightboxIdx('${s.id}',${i})">
+      <img src="${src}" alt="screenshot">
+      <button class="screenshot-del" onclick="event.stopPropagation();deleteScreenshot('${s.id}',${i})">×</button>
+    </div>`).join('');
+}
+function renderThumbs(sid){
+  const s=state.sessions.find(x=>x.id===sid);
+  const c=document.getElementById('thumbs-'+sid);
+  if(s&&c)c.innerHTML=thumbsHtml(s);
+}
+function openLightboxIdx(sid,i){
+  const s=state.sessions.find(x=>x.id===sid);
+  const src=s&&asArr(s.screenshots)[i];
+  if(src)openLightbox(src);
 }
 
 function handleFiles(sid,input){Array.from(input.files).forEach(f=>loadImageFile(f,sid));input.value='';}
@@ -1115,48 +1152,44 @@ function loadImageFile(file,sid){
 
 function addScreenshot(sid,dataUrl){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
-  (s.screenshots=s.screenshots||[]).push(dataUrl);
+  if(!s)return;
+  s.screenshots=asArr(s.screenshots);
+  s.screenshots.push(dataUrl);
   markUnsaved();
-  const container=document.getElementById('thumbs-'+sid);
-  if(container){
-    const idx=s.screenshots.length-1;
-    const div=document.createElement('div');
-    div.className='screenshot-thumb';
-    div.onclick=()=>openLightbox(dataUrl);
-    div.innerHTML=`<img src="${dataUrl}" alt="ss"><button class="screenshot-del" onclick="event.stopPropagation();deleteScreenshot('${sid}',${idx})">×</button>`;
-    container.appendChild(div);
-  }
+  renderThumbs(sid);
+  const slot=slotById(s.slotId);
+  toast('Screenshot added to '+(slot?slot.day+' '+slot.time:'this class')+' · '+(s.date||'no date'));
 }
 
 function deleteScreenshot(sid,idx){
   const s=state.sessions.find(x=>x.id===sid);
-  if(!s) return;
+  if(!s)return;
+  if(!confirm('Remove this screenshot?'))return;
+  s.screenshots=asArr(s.screenshots);
   s.screenshots.splice(idx,1);
   markUnsaved();
-  const c=document.getElementById('thumbs-'+sid);
-  if(c){const t=c.querySelectorAll('.screenshot-thumb');if(t[idx])t[idx].remove();}
+  renderThumbs(sid);
 }
 
 function attachPasteListeners(){
-  if(window._pasteAttached) return;
+  if(window._pasteAttached)return;
   window._pasteAttached=true;
   document.addEventListener('paste',function(e){
     const items=e.clipboardData&&e.clipboardData.items;
-    if(!items) return;
+    if(!items)return;
     for(let i=0;i<items.length;i++){
-      if(items[i].type.startsWith('image/')){
-        const file=items[i].getAsFile();
-        const hovered=document.querySelector('.paste-zone:hover');
-        if(hovered){loadImageFile(file,hovered.id.replace('pastezone-',''));}
-        else{
-          const openIds=Object.keys(state.openSlots).filter(k=>state.openSlots[k]);
-          for(const slotId of openIds){
-            const sl=state.sessions.filter(s=>s.slotId===slotId).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-            if(sl.length){loadImageFile(file,sl[0].id);break;}
-          }
-        }
+      if(!items[i].type.startsWith('image/'))continue;
+      const file=items[i].getAsFile();
+      if(ui.view!=='class'){toast('Open a class first, then paste the screenshot');return;}
+      // 1) the paste box under the cursor, else 2) the newest open session of THIS class
+      const hovered=document.querySelector('.paste-zone:hover');
+      let target=hovered?hovered.id.replace('pastezone-',''):null;
+      if(!target){
+        const openDetail=document.querySelector('.sess-detail.open');
+        if(openDetail)target=openDetail.id.replace('sessdetail-','');
       }
+      if(!target){toast('Open a session first, then paste');return;}
+      loadImageFile(file,target);
     }
   });
 }
@@ -1374,6 +1407,8 @@ function migrateSession(s){
     while(s.phonicPacks.length>0&&!s.phonicPacks[s.phonicPacks.length-1]) s.phonicPacks.pop();
   }
   if(!s.sessionType) s.sessionType=s.phonicPacks.length>0?'phonics':'letters';
+  const _a=v=>Array.isArray(v)?v.filter(Boolean):Object.values(v||{}).filter(Boolean);
+  s.letters=_a(s.letters);s.phonicPacks=_a(s.phonicPacks);s.attendance=_a(s.attendance);s.screenshots=_a(s.screenshots);
   return s;
 }
 
