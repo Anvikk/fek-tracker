@@ -108,6 +108,9 @@ input[type=date].field-input{font-family:'DM Mono',monospace}
 .btn-add-session{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:2px dashed var(--accent);border-radius:14px;font-size:18px;font-weight:600;color:var(--accent);background:var(--accent-bg);cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:16px;transition:opacity .15s}
 .btn-add-session:hover{opacity:.8}
 .sess{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow)}
+.prev-divider{display:flex;align-items:center;gap:14px;margin:44px 0 22px}
+.prev-divider::before,.prev-divider::after{content:'';flex:1;height:2px;background:var(--border2);border-radius:2px}
+.prev-divider span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
 .sess-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 18px;cursor:pointer;user-select:none}
 .sess-summary:hover{background:var(--surface2)}
 .sess-date{font-family:'DM Mono',monospace;font-size:17px;font-weight:600}
@@ -132,6 +135,9 @@ input[type=date].field-input{font-family:'DM Mono',monospace}
 .att-cell.present{background:var(--green-bg);border-color:#7fcf9f}
 .att-check{width:24px;height:24px;cursor:pointer;flex-shrink:0;accent-color:var(--green)}
 .att-name{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.hw-tag{font-size:13px;font-weight:500;color:var(--text3);white-space:nowrap}
+.hw-tag.has{color:var(--green);font-weight:600}
 .empty-note{font-size:15px;color:var(--text3);padding:6px 0}
 .ss-label{display:block;font-size:15px;font-weight:700;color:var(--accent-text);background:var(--accent-bg);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:10px;text-transform:none;letter-spacing:0}
 .paste-zone{border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:18px;font-size:15px;color:var(--text3);text-align:center;cursor:pointer;transition:all .15s}
@@ -368,6 +374,10 @@ const FIREBASE_CONFIG = {
 firebase.initializeApp(FIREBASE_CONFIG);
 const db = firebase.database();
 const STATE_REF = db.ref('fekTracker/state');
+const HW_REF = db.ref('fekTracker/homework');   // written by the assistant's homework site, never by saveAll
+const ROSTER_REF = db.ref('fekTracker/roster'); // names only, so the assistant site never sees rates/balances
+let hwData = {};
+HW_REF.on('value', snap=>{ hwData = snap.val() || {}; updateHwTags(); });
 
 const EMAILJS_PUBLIC_KEY='4pDt9Gbl5n26aJBJT';
 const EMAILJS_SERVICE_ID='service_2fje114';
@@ -412,7 +422,7 @@ function clearUnsaved(){
 // ── DATA ─────────────────────────────────────────────────────
 const LETTERS=['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z','Done'];
 const PHONICS_MAX=54;
-const PHONICS=Array.from({length:PHONICS_MAX},(_,i)=>String(i+1));
+const PHONICS=[...Array.from({length:PHONICS_MAX},(_,i)=>String(i+1)),'Done'];
 const DAYS_ORDER=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 
 const DEFAULT_SCHEDULE=[
@@ -547,6 +557,7 @@ async function loadState(){
   }
   checkScheduledReports();
   renderAll();
+  publishRoster();
   requestAccess('tracker', document.querySelector('.nav-item'));
 
   // Auto-save every 2 minutes if there are unsaved changes
@@ -590,21 +601,15 @@ function applySnapshot(d){
 }
 
 // ── SCREENSHOT PRUNING ───────────────────────────────────────
-// Keep screenshots ONLY on the most recent session per slot.
+// Keep screenshots ONLY on the 3 most recent sessions per slot.
 // All older sessions get their screenshots cleared before saving.
+const SCREENSHOT_SESSIONS_KEPT=3;
 function pruneScreenshots(stateObj){
-  const slotLatest={};
-  // Find the most recent session per slot
-  stateObj.sessions.forEach(s=>{
-    if(!slotLatest[s.slotId]||s.createdAt>slotLatest[s.slotId].createdAt){
-      slotLatest[s.slotId]=s;
-    }
-  });
-  // Clear screenshots from all non-latest sessions
-  stateObj.sessions.forEach(s=>{
-    if(slotLatest[s.slotId]&&s.id!==slotLatest[s.slotId].id){
-      s.screenshots=[];
-    }
+  const bySlot={};
+  stateObj.sessions.forEach(s=>{(bySlot[s.slotId]=bySlot[s.slotId]||[]).push(s);});
+  Object.values(bySlot).forEach(list=>{
+    list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    list.slice(SCREENSHOT_SESSIONS_KEPT).forEach(s=>{s.screenshots=[];});
   });
 }
 
@@ -623,6 +628,7 @@ async function saveAll(silent=false){
     _ignoreNextUpdate=true;
     await withTimeout(STATE_REF.set(stateToSave), 30000, 'Save');
     clearUnsaved();
+    publishRoster();
 
     // Backup AFTER successful save — fire and forget, don't await
     STATE_REF.once('value').then(prev=>{
@@ -703,7 +709,7 @@ function showPage(id,btn){
   closeSidebar();
 }
 
-function renderAll(){renderTracker();renderStudents();renderSchedule();}
+function renderAll(){renderTracker();renderStudents();renderSchedule();updateHwTags();}
 
 function sortedSchedule(){
   return [...state.schedule].sort((a,b)=>{
@@ -760,6 +766,7 @@ function renderTracker(){
   if(ui.view==='class'&&!slotById(ui.slotId))ui.view=ui.day?'day':'week';
   if(ui.view==='day'&&!state.schedule.some(s=>s.day===ui.day))ui.view='week';
   root.innerHTML=ui.view==='week'?renderWeekView():ui.view==='day'?renderDayView():renderClassView();
+  updateHwTags();
   attachPasteListeners();
 }
 
@@ -828,6 +835,7 @@ function renderClassView(){
     if(i>OLD_SHOWN&&!ui.showAllOld)return;
     const isOpen=ui.openSess[s.id]!==undefined?ui.openSess[s.id]:i===0;
     list+=renderSessionCard(s,slot,isOpen);
+    if(i===0&&sessions.length>1)list+=`<div class="prev-divider"><span>Previous classes</span></div>`;
   });
   const hiddenCount=Math.max(0,sessions.length-(OLD_SHOWN+1));
   const more=hiddenCount>0?`<button class="btn more-btn" onclick="toggleOld()">${ui.showAllOld?'Show fewer':'Show '+hiddenCount+' older session'+(hiddenCount>1?'s':'')}</button>`:'';
@@ -845,6 +853,32 @@ function renderClassView(){
     <button class="btn-add-session" onclick="addSession('${slot.id}')">＋ Add session</button>
     ${empty}${list}${more}
     <button class="save-back" onclick="saveAll()">💾 Save &amp; back to ${slot.day}</button>`;
+}
+
+// ── HOMEWORK (read-only view of what the assistant checked) ──
+function hwLast(stId){
+  const e=Object.values(hwData[stId]||{}).filter(x=>x&&x.date);
+  if(!e.length)return null;
+  return e.reduce((a,b)=>((b.ts||0)>(a.ts||0)?b:a)).date;
+}
+function hwLabel(stId){
+  const d=hwLast(stId);
+  if(!d)return '📝 HW –';
+  const dt=new Date(d+'T00:00:00');
+  return '📝 HW '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+}
+function updateHwTags(){
+  document.querySelectorAll('[data-hw]').forEach(el=>{
+    const id=el.getAttribute('data-hw');
+    el.textContent=hwLabel(id);
+    el.classList.toggle('has',!!hwLast(id));
+  });
+}
+function publishRoster(){
+  try{
+    const roster=state.students.map(st=>({id:st.id,name:st.name}));
+    ROSTER_REF.set(roster).catch(()=>{});
+  }catch(e){}
 }
 
 function toggleOld(){ui.showAllOld=!ui.showAllOld;renderTracker();}
@@ -911,7 +945,7 @@ function renderAttendance(s,slot){
     const present=att.includes(stId);
     return `<div class="att-cell ${present?'present':''}" id="attcell-${s.id}-${stId}" onclick="toggleAttendanceCell('${s.id}','${stId}')">
       <input type="checkbox" class="att-check" ${present?'checked':''} onclick="event.stopPropagation()" onchange="toggleAttendance('${s.id}','${stId}',this.checked)">
-      <span class="att-name">${st.name}</span>
+      <div class="att-text"><span class="att-name">${st.name}</span><span class="hw-tag" data-hw="${stId}"></span></div>
     </div>`;
   }).join('');
   if(!cells)return `<div class="empty-note">No students assigned to this class. Use “Edit students in this class” above.</div>`;
@@ -953,7 +987,7 @@ function togglePick(sid,kind,val){
   let arr=asArr(s[key]);
   if(arr.includes(val))arr=arr.filter(x=>x!==val);
   else{arr.push(val);if(arr.length>max)arr=arr.slice(arr.length-max);}
-  arr.sort((a,b)=>kind==='letters'?LETTERS.indexOf(a)-LETTERS.indexOf(b):parseInt(a)-parseInt(b));
+  arr.sort((a,b)=>kind==='letters'?LETTERS.indexOf(a)-LETTERS.indexOf(b):PHONICS.indexOf(a)-PHONICS.indexOf(b));
   s[key]=arr;
   s.sessionType=kind;
   markUnsaved();
@@ -994,12 +1028,12 @@ function getPresetForSlot(slotId){
   const lastLetters=asArr(last.letters);
   if(last.sessionType==='phonics'&&lastPacks.length){
     const step=lastPacks.length;
-    preset.phonicPacks=lastPacks.map(p=>{
+    preset.phonicPacks=[...new Set(lastPacks.map(p=>{
       const n=parseInt(p);
-      if(isNaN(n))return p;
+      if(isNaN(n))return p; // 'Done' stays 'Done'
       const next=n+step;
-      return next>PHONICS_MAX?'':String(next);
-    }).filter(x=>x);
+      return next>PHONICS_MAX?'Done':String(next);
+    }).filter(x=>x))];
   }else if(lastLetters.length){
     preset.letters=lastLetters.map(l=>{
       if(l==='Done')return 'Done';
@@ -1209,7 +1243,7 @@ function renderStudents(){
       <div class="student-card-header">
         <div style="display:flex;align-items:center;gap:10px">
           <div class="student-avatar">${st.name.charAt(0).toUpperCase()}</div>
-          <div class="student-name">${st.name}</div>
+          <div><div class="student-name">${st.name}</div><div class="hw-tag" data-hw="${st.id}"></div></div>
         </div>
         <div class="student-actions">
           <button class="btn btn-sm" onclick="openEditStudent('${st.id}')">Edit</button>
@@ -1230,6 +1264,7 @@ function renderStudents(){
       </div>
     </div>`;
   }).join('')+`<button class="btn-add-card" onclick="openAddStudent()">+ Add student</button>`;
+  updateHwTags();
 }
 
 function toggleHistory(stId){
