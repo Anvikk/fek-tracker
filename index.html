@@ -263,6 +263,34 @@ input[type=date].field-input{font-family:'DM Mono',monospace}
 .pw-input{width:100%;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:18px;font-family:'DM Mono',monospace;text-align:center;letter-spacing:.2em;margin-bottom:10px;background:var(--surface);color:var(--text)}
 .pw-input:focus{outline:none;border-color:var(--accent)}
 .pw-error{font-size:12px;color:var(--red);min-height:16px;margin-bottom:8px}
+
+/* ── v2 tweaks: colours + side panel ── */
+.btn-add-session{background:#dcebfb;border:2px solid #8fbdf0;color:#174a8b}
+.btn-add-session:hover{background:#cfe3f8;opacity:1}
+.sess.prev{background:#ecebe6;border-color:#dad8cf;box-shadow:none}
+.sess.prev .sess-summary{color:var(--text2)}
+.sess.prev .sess-summary:hover{background:#e4e3dd}
+.sess.prev .sess-detail{background:#e6e5df;border-top-color:#d6d4cb}
+.sess.prev .field-input,.sess.prev .att-cell,.sess.prev .pick,.sess.prev .paste-zone{background:#dddcd5;border-color:#cbc9c0;color:var(--text2)}
+.sess.prev .att-cell.present{background:#cfdcd4;border-color:#a9c2b4}
+.sess.prev .pick.sel,.sess.prev .seg button.on{background:#8c8b85;border-color:#8c8b85;color:#fff}
+.sess.prev .ss-label{background:#dddcd5;color:var(--text2)}
+.ss-label{background:#e2f4e9;color:#14683d}
+.paste-zone{border-color:#6cc496;background:#e8f7ee;color:#14683d}
+.paste-zone:hover,.paste-zone.drag-over{border-color:var(--green);background:#d3f0e0;color:#0f5530}
+.class-layout{display:flex;gap:24px;align-items:flex-start}
+.class-main{flex:1;min-width:0}
+.ref-panel{order:2;width:400px;flex-shrink:0;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--surface);border:2px solid #8fbdf0;border-radius:16px;padding:16px;box-shadow:var(--shadow-md)}
+.ref-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ref-title{font-size:15px;font-weight:700;color:#174a8b}
+.ref-close{border:none;background:var(--surface2);border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer;color:var(--text2)}
+.ref-sub{font-size:13px;color:var(--text2);margin-bottom:12px}
+.ref-panel .screenshots-grid{grid-template-columns:1fr;margin-top:0}
+.ref-panel .screenshot-del{display:none!important}
+@media(max-width:1100px){
+  .class-layout{flex-direction:column}
+  .ref-panel{order:0;width:100%;position:static;max-height:none}
+}
 </style>
 </head>
 <body>
@@ -721,13 +749,14 @@ function sortedSchedule(){
 // ── TRACKER: week grid → day roster → class ──────────────────
 // View state lives only in memory (never saved), so no class can stay
 // "open" by accident and screenshots can only go to the class on screen.
-const ui={view:'week',day:null,slotId:null,openSess:{},showAllOld:false,editSeats:false};
+const ui={view:'week',day:null,slotId:null,openSess:{},showAllOld:false,editSeats:false,refSessId:null};
 const OLD_SHOWN=4;
 
 function localDateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function asArr(v){return Array.isArray(v)?v.filter(Boolean):Object.values(v||{}).filter(Boolean);}
 function getSeats(slotId){const raw=state.slotSeats[slotId]||[];return [0,1,2,3].map(i=>raw[i]||'');}
 function slotById(id){return state.schedule.find(x=>x.id===id);}
+function sortedStudents(){return [...state.students].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'}));}
 function studentName(id){const st=state.students.find(x=>x.id===id);return st?st.name:'';}
 function slotSessions(slotId){return state.sessions.filter(s=>s.slotId===slotId).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));}
 function todayName(){return DAYS_ORDER[(new Date().getDay()+6)%7];}
@@ -756,7 +785,7 @@ function goDay(day){ui.view='day';ui.day=day;ui.slotId=null;renderTracker();scro
 function goClass(slotId){
   const sl=slotById(slotId);if(!sl)return;
   ui.view='class';ui.day=sl.day;ui.slotId=slotId;
-  ui.openSess={};ui.showAllOld=false;ui.editSeats=false;
+  ui.openSess={};ui.showAllOld=false;ui.editSeats=false;ui.refSessId=null;
   renderTracker();scrollTopNow();
 }
 
@@ -827,20 +856,28 @@ function renderDayView(){
 function renderClassView(){
   const slot=slotById(ui.slotId);
   const seats=getSeats(slot.id);
-  const names=seats.filter(Boolean).map(studentName).filter(Boolean);
+  const names=seats.filter(Boolean).map(studentName).filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
   const sessions=slotSessions(slot.id);
-  const opts=sel=>`<option value="">— empty —</option>`+state.students.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${s.name}</option>`).join('');
+  const opts=sel=>`<option value="">— empty —</option>`+sortedStudents().map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${s.name}</option>`).join('');
   let list='';
   sessions.forEach((s,i)=>{
     if(i>OLD_SHOWN&&!ui.showAllOld)return;
     const isOpen=ui.openSess[s.id]!==undefined?ui.openSess[s.id]:i===0;
-    list+=renderSessionCard(s,slot,isOpen);
+    list+=renderSessionCard(s,slot,isOpen,i>0);
     if(i===0&&sessions.length>1)list+=`<div class="prev-divider"><span>Previous classes</span></div>`;
   });
   const hiddenCount=Math.max(0,sessions.length-(OLD_SHOWN+1));
   const more=hiddenCount>0?`<button class="btn more-btn" onclick="toggleOld()">${ui.showAllOld?'Show fewer':'Show '+hiddenCount+' older session'+(hiddenCount>1?'s':'')}</button>`:'';
   const empty=sessions.length?'':`<div class="empty-note" style="margin-bottom:16px">No sessions yet. Tap “Add session” to log the first one.</div>`;
-  return `<div class="view-head">
+  const refS=ui.refSessId?state.sessions.find(x=>x.id===ui.refSessId):null;
+  const refShots=refS?asArr(refS.screenshots):[];
+  const panel=refS?`<aside class="ref-panel">
+      <div class="ref-head"><span class="ref-title">📸 Previous session</span><button class="ref-close" onclick="closeRefPanel()" title="Close">×</button></div>
+      <div class="ref-sub">${refS.date||'no date'}${buildSessionSummary(refS).contentLabel?' · '+buildSessionSummary(refS).contentLabel:''}</div>
+      ${refShots.length?`<div class="screenshots-grid">${refShots.map((src,i)=>`<div class="screenshot-thumb" onclick="openLightboxIdx('${refS.id}',${i})"><img src="${src}" alt="previous screenshot"></div>`).join('')}</div>`:'<div class="empty-note">No screenshots saved for the previous session.</div>'}
+    </aside>`:'';
+  return `<div class="class-layout">${panel}<div class="class-main">
+    <div class="view-head">
       <button class="back-btn" onclick="goDay('${slot.day}')">← ${slot.day}</button>
       <div class="view-title mono">${slot.time}</div>
       <div class="view-sub">${slot.day}</div>
@@ -852,8 +889,10 @@ function renderClassView(){
     </details>
     <button class="btn-add-session" onclick="addSession('${slot.id}')">＋ Add session</button>
     ${empty}${list}${more}
-    <button class="save-back" onclick="saveAll()">💾 Save &amp; back to ${slot.day}</button>`;
+    <button class="save-back" onclick="saveAll()">💾 Save &amp; back to ${slot.day}</button>
+    </div></div>`;
 }
+function closeRefPanel(){ui.refSessId=null;renderTracker();}
 
 // ── HOMEWORK (read-only view of what the assistant checked) ──
 function hwLast(stId){
@@ -891,10 +930,10 @@ function buildSessionSummary(s){
   return {dateLabel:s.date||'No date',contentLabel};
 }
 
-function renderSessionCard(s,slot,isOpen){
+function renderSessionCard(s,slot,isOpen,isPrev){
   const {dateLabel,contentLabel}=buildSessionSummary(s);
   const n=asArr(s.attendance).length;
-  return `<div class="sess" id="sess-${s.id}">
+  return `<div class="sess${isPrev?' prev':''}" id="sess-${s.id}">
     <div class="sess-summary" onclick="toggleSessionDetail('${s.id}')">
       <span class="sess-date" id="spill-date-${s.id}">${dateLabel}</span>
       <span class="pill${contentLabel?'':' muted'}" id="spill-content-${s.id}">${contentLabel||'No content'}</span>
@@ -937,7 +976,7 @@ function renderSessionBody(s,slot){
 }
 
 function renderAttendance(s,slot){
-  const ids=getSeats(slot.id).filter(Boolean);
+  const ids=getSeats(slot.id).filter(Boolean).sort((a,b)=>studentName(a).localeCompare(studentName(b),undefined,{sensitivity:'base'}));
   const att=asArr(s.attendance);
   const cells=ids.map(stId=>{
     const st=state.students.find(x=>x.id===stId);
@@ -1055,6 +1094,8 @@ function updateSeat(slotId,idx,studentId){
 
 function addSession(slotId){
   const preset=getPresetForSlot(slotId);
+  const prevList=slotSessions(slotId);
+  ui.refSessId=prevList.length?prevList[0].id:null;
   const date=localDateStr(new Date());
   const s={
     id:'sess_'+Date.now(),slotId,
@@ -1235,7 +1276,7 @@ function closeLightbox(){document.getElementById('lightbox').classList.remove('o
 function renderStudents(){
   const root=document.getElementById('students-root');
   if(!root) return;
-  root.innerHTML=state.students.map(st=>{
+  root.innerHTML=sortedStudents().map(st=>{
     const bal=st.balance||0;
     const bc=bal<=2?'low':bal>=6?'ok':'';
     const hist=(st.history||[]).slice(0,15);
