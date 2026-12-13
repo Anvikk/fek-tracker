@@ -754,7 +754,8 @@ const OLD_SHOWN=4;
 
 function localDateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function asArr(v){return Array.isArray(v)?v.filter(Boolean):Object.values(v||{}).filter(Boolean);}
-function getSeats(slotId){const raw=state.slotSeats[slotId]||[];return [0,1,2,3].map(i=>raw[i]||'');}
+const MAX_SEATS=5; // students per class (was 4)
+function getSeats(slotId){const raw=state.slotSeats[slotId]||[];return Array.from({length:MAX_SEATS},(_,i)=>raw[i]||'');}
 function slotById(id){return state.schedule.find(x=>x.id===id);}
 function sortedStudents(){return [...state.students].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'}));}
 function studentName(id){const st=state.students.find(x=>x.id===id);return st?st.name:'';}
@@ -885,7 +886,7 @@ function renderClassView(){
     </div>
     <details class="seat-edit" ${ui.editSeats?'open':''} ontoggle="ui.editSeats=this.open">
       <summary>Edit students in this class</summary>
-      <div class="seat-grid">${[0,1,2,3].map(i=>`<select class="field-select" onchange="updateSeat('${slot.id}',${i},this.value)">${opts(seats[i])}</select>`).join('')}</div>
+      <div class="seat-grid">${Array.from({length:MAX_SEATS},(_,i)=>i).map(i=>`<select class="field-select" onchange="updateSeat('${slot.id}',${i},this.value)">${opts(seats[i])}</select>`).join('')}</div>
     </details>
     <button class="btn-add-session" onclick="addSession('${slot.id}')">＋ Add session</button>
     ${empty}${list}${more}
